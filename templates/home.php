@@ -34,11 +34,11 @@
             </div>
         </nav>
         <!-- Masthead-->
-            <header style="background: url('/static/fondo.jpg'); contain:layout; background-attachment: fixed; background-position: center; box-shadow: inset 0 0 0 50vw rgba(0,0,0,0.7);"
+            <header style="background: url('/static/fondo.webp'); contain:layout; background-attachment: fixed; background-position: center; box-shadow: inset 0 0 0 50vw rgba(0,0,0,0.7);"
             class="masthead text-center">
                 <div class="container d-flex align-items-center flex-column">
                     <!-- Masthead Avatar Image-->
-                    <img class="masthead-avatar mb-5" src="/static/img/portfolio/CMUCblancof4f6ff.png" alt="CMUC Logo" />
+                    <img class="masthead-avatar mb-5" src="/static/img/portfolio/cmuc_blanco_nobg.png" alt="CMUC Logo" />
                     <!-- Masthead Heading-->
                     <h1 class="masthead-heading text-uppercase mb-0 textoblanco">Colegio Mayor Universitario de Córdoba</h1>
                     <!-- Icon Divider-->
@@ -68,7 +68,7 @@
                             <div class="portfolio-item-caption d-flex align-items-center justify-content-center h-100 w-100">
                                 <div id="plus" class="portfolio-item-caption-content text-center"><i class="fas fa-plus fa-3x"></i></div>
                             </div>
-                            <img class="img-fluid" src="/static/img/cmuc/frente.jpg" alt="Frente del CMUC" />
+                            <img class="img-fluid" src="/static/img/cmuc/varios/frente.webp" alt="Frente del CMUC" />
                         </div>
                     </div>
                     <!-- Portfolio Item 2-->
@@ -77,7 +77,7 @@
                             <div class="portfolio-item-caption d-flex align-items-center justify-content-center h-100 w-100">
                                 <div id="plus" class="portfolio-item-caption-content text-center"><i class="fas fa-plus fa-3x"></i></div>
                             </div>
-                            <img class="img-fluid" src="/static/img/cmuc/misaborda.jpg" alt="Misa Bordagaray" />
+                            <img class="img-fluid" src="/static/img/cmuc/eventos/misaborda.webp" alt="Misa Bordagaray" />
                         </div>
                     </div>
                     <!-- Portfolio Item 3-->
@@ -86,7 +86,7 @@
                             <div class="portfolio-item-caption d-flex align-items-center justify-content-center h-100 w-100">
                                 <div id="plus" class="portfolio-item-caption-content text-center"><i class="fas fa-plus fa-3x"></i></div>
                             </div>
-                            <img class="img-fluid" src="/static/img/cmuc/fogata.jpg" alt="Actividades de convivencia" />
+                            <img class="img-fluid" src="/static/img/cmuc/varios/fogata.webp" alt="Actividades de convivencia" />
                         </div>
                     </div>
                 </div>
@@ -256,25 +256,25 @@
                                     </ol>
                                     <div class="carousel-inner fotoscamada">
                                     <div class="carousel-item active">
-                                        <img src="/static/img/cmuc/CAMADA2017.jpg" class="d-block w-100" alt="...">
+                                        <img src="/static/img/cmuc/camadas/CAMADA2017.webp" class="d-block w-100" alt="...">
                                     </div>
                                     <div class="carousel-item">
-                                        <img src="/static/img/cmuc/CAMADA2018.jpg" class="d-block w-100" alt="...">
+                                        <img src="/static/img/cmuc/camadas/CAMADA2018.webp" class="d-block w-100" alt="...">
                                     </div>
                                     <div class="carousel-item">
-                                        <img src="/static/img/cmuc/CAMADA2019.jpg" class="d-block w-100" alt="...">
+                                        <img src="/static/img/cmuc/camadas/CAMADA2019.webp" class="d-block w-100" alt="...">
                                     </div>
                                     <div class="carousel-item">
-                                        <img src="/static/img/cmuc/CAMADA2022.jpg" class="d-block w-100" alt="...">
+                                        <img src="/static/img/cmuc/camadas/CAMADA2022.webp" class="d-block w-100" alt="...">
                                     </div>
                                     <div class="carousel-item">
-                                        <img src="/static/img/cmuc/CAMADA2023.jpg" class="d-block w-100" alt="...">
+                                        <img src="/static/img/cmuc/camadas/CAMADA2023.webp" class="d-block w-100" alt="...">
                                     </div>
                                     <div class="carousel-item">
-                                        <img src="/static/img/cmuc/CAMADA2024.jpeg" class="d-block w-100" alt="...">
+                                        <img src="/static/img/cmuc/camadas/CAMADA2024.webp" class="d-block w-100" alt="...">
                                     </div>
                                     <div class="carousel-item">
-                                        <img src="/static/img/cmuc/CAMADA2025.jpg" class="d-block w-100" alt="...">
+                                        <img src="/static/img/cmuc/camadas/CAMADA2025.webp" class="d-block w-100" alt="...">
                                     </div>
                                     </div>
                                     <a class="carousel-control-prev" href="#carouselExampleCaptions" role="button" data-slide="prev">
@@ -330,22 +330,22 @@
                                     </ol>
                                     <div class="carousel-inner actividades">
                                         <div class="carousel-item active">
-                                            <img class="d-block w-100" src="/static/img/cmuc/charla.jpg" alt="First slide">
+                                            <img class="d-block w-100" src="/static/img/cmuc/eventos/charla.webp" alt="First slide">
                                         </div>
                                         <div class="carousel-item">
-                                            <img class="d-block w-100" src="/static/img/cmuc/misaborda.jpg" alt="Second slide">
+                                            <img class="d-block w-100" src="/static/img/cmuc/eventos/misaborda.webp" alt="Second slide">
                                         </div>
                                         <div class="carousel-item">
-                                            <img class="d-block w-100" src="/static/img/cmuc/misaborda2.jpg" alt="Third slide">
+                                            <img class="d-block w-100" src="/static/img/cmuc/eventos/misaborda2.webp" alt="Third slide">
                                         </div>
                                         <div class="carousel-item">
-                                            <img class="d-block w-100" src="/static/img/cmuc/locro.jpg" alt="Fourth slide">
+                                            <img class="d-block w-100" src="/static/img/cmuc/eventos/locro.webp" alt="Fourth slide">
                                         </div>
                                         <div class="carousel-item">
-                                            <img class="d-block w-100" src="/static/img/cmuc/empanadas.jpg" alt="Fifth slide">
+                                            <img class="d-block w-100" src="/static/img/cmuc/eventos/empanadas.webp" alt="Fifth slide">
                                         </div>
                                         <div class="carousel-item">
-                                            <img class="d-block w-100" src="/static/img/cmuc/intendencia.jpg" alt="Sixth slide">
+                                            <img class="d-block w-100" src="/static/img/cmuc/eventos/intendencia.webp" alt="Sixth slide">
                                         </div>
                                     </div>
                                     <a class="carousel-control-prev" href="#carouselExampleIndicators" role="button" data-slide="prev">
@@ -400,19 +400,19 @@
                                     </ol>
                                     <div class="carousel-inner fotoscasa">
                                         <div class="carousel-item active">
-                                            <img class="d-block w-100" src="/static/img/cmuc/casa1.jpg" alt="First slide">
+                                            <img class="d-block w-100" src="/static/img/cmuc/casa/casa1.webp" alt="First slide">
                                         </div>
                                         <div class="carousel-item">
-                                            <img class="d-block w-100" src="/static/img/cmuc/casa2.jpg" alt="Second slide">
+                                            <img class="d-block w-100" src="/static/img/cmuc/casa/casa2.webp" alt="Second slide">
                                         </div>
                                         <div class="carousel-item">
-                                            <img class="d-block w-100" src="/static/img/cmuc/casa3.jpg" alt="Third slide">
+                                            <img class="d-block w-100" src="/static/img/cmuc/casa/casa3.webp" alt="Third slide">
                                         </div>
                                         <div class="carousel-item">
-                                            <img class="d-block w-100" src="/static/img/cmuc/casa4.jpg" alt="Third slide">
+                                            <img class="d-block w-100" src="/static/img/cmuc/casa/casa4.webp" alt="Third slide">
                                         </div>
                                         <div class="carousel-item">
-                                            <img class="d-block w-100" src="/static/img/cmuc/casa5.jpg" alt="Third slide">
+                                            <img class="d-block w-100" src="/static/img/cmuc/casa/casa5.webp" alt="Third slide">
                                         </div>
                                     </div>
                                     <a class="carousel-control-prev" href="#carouselExampleControls" role="button" data-slide="prev">

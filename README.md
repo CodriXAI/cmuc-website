@@ -1,198 +1,127 @@
-# Colegio Mayor Universitario de Córdoba - Sitio Web
+<!-- Descomentá la línea de abajo cuando subas tu banner a docs/banner-readme.webp -->
+![Colegio Mayor Universitario de Córdoba](docs/banner-readme.webp)
 
-Sitio web oficial del Colegio Mayor Universitario de Córdoba (CMUC), una institución educativa sin fines de lucro fundada en la década del 50 por el monseñor Eladio Bordagaray.
+# Colegio Mayor Universitario de Córdoba — Sitio Web
 
-🌐 **Sitio en vivo**: [https://colegiomayorcba.com.ar](https://colegiomayorcba.com.ar)
+Sitio web oficial del Colegio Mayor Universitario de Córdoba (CMUC), institución educativa sin fines de lucro fundada en la década del 50 por el monseñor Eladio Bordagaray.
+
+🌐 **Sitio en vivo:** [https://colegiomayorcba.com.ar](https://colegiomayorcba.com.ar)
 
 ## 🏛️ Acerca del Proyecto
 
-Este sitio web presenta la historia, valores y servicios del Colegio Mayor Universitario de Córdoba, que se rige bajo tres pilares fundamentales:
+Presenta la historia, vida comunitaria y documentos institucionales del CMUC, regido bajo tres pilares fundamentales:
+
 - **Estudio**
-- **Colaboración** 
+- **Colaboración**
 - **Integración**
 
 ## 🚀 Tecnologías Utilizadas
 
-- **Backend**: PHP
-- **Frontend**: HTML5, CSS3, JavaScript
-- **Framework CSS**: Bootstrap 4
-- **Iconos**: Font Awesome
-- **Email**: SMTP con Gmail
-- **Hosting**: Ferozoo
-- **Dominio**: colegiomayorcba.com
-- **Desarrollo**: Ngrok (túneles públicos)
+- **Backend:** PHP puro (sin frameworks ni compilación)
+- **Frontend:** HTML5, CSS3, JavaScript (Bootstrap 4 en proceso de migración a CSS moderno)
+- **Iconos:** Font Awesome
+- **Email:** PHPMailer vía SMTP (Gmail)
+- **Hosting:** Ferozo (DonWeb)
 
-## 📋 Características
+## 🧩 Cómo Funciona
 
-- ✅ Diseño responsivo y moderno
-- ✅ Galería de imágenes con modales
-- ✅ Formulario de contacto funcional
-- ✅ Información institucional completa
-- ✅ Enlaces a documentos históricos (PDFs)
-- ✅ Integración con redes sociales
-- ✅ Mapa de ubicación
-- ✅ Build automático para producción
-- ✅ Deployment optimizado
+El sitio está organizado de forma modular para que **actualizar contenido no requiera tocar código HTML ni PHP**:
 
-## 🛠️ Instalación y Configuración
-
-### Prerrequisitos
-
-- PHP 7.2+
-- Composer (gestor de dependencias de PHP)
-
-### Instalación
-
-1. Clona el repositorio:
-```bash
-git clone https://github.com/tu-usuario/cmuc-website.git
-cd cmuc-website
-```
-
-2. Instala las dependencias:
-```bash
-composer install
-```
-
-3. Configura las variables de entorno:
-   - Copia el archivo `.env.example` a `.env`
-   - Completa las configuraciones necesarias
-
-### Configuración del Email
-
-Para que el formulario de contacto funcione, necesitas configurar:
-
-1. **Gmail App Password**: 
-   - Ve a tu cuenta de Google
-   - Habilita la autenticación de 2 factores
-   - Genera una contraseña de aplicación
-   - Úsala en lugar de tu contraseña regular
-
-2. **Configuración en el código**:
-   - Edita `static/assets/mail/config.php`
-   - Reemplaza `EMAIL_USER` y `EMAIL_PASSWORD` con tus credenciales
-
-### Configuración de Ngrok (Opcional)
-
-Para desarrollo con túnel público:
-1. Regístrate en [ngrok.com](https://ngrok.com)
-2. Obtén tu token de autenticación
-3. Reemplaza el token en `server.py`
-
-## 🚀 Ejecución
-
-### Desarrollo Local
-
-```bash
-php -S localhost:8000
-```
-
-El sitio estará disponible en `http://localhost:8000`
-
-### Producción
-
-Para despliegue en producción, considera usar:
-- **Apache** o **Nginx** como servidor web
-- **SSL/TLS** para HTTPS
+1. **`index.php`** es el punto de entrada y carga `templates/home.php`.
+2. **`templates/home.php`** actúa como ensamblador: lee los datos desde **`data/content.php`** y pega en orden cada bloque visual de `templates/layout/` y `templates/sections/`.
+3. **El formulario de contacto** envía los datos por AJAX (`static/assets/mail/quick_contact.js`) hacia `static/assets/mail/send_message.php`, que despacha el correo usando PHPMailer (`vendor/`).
 
 ## 📁 Estructura del Proyecto
 
-```
+```text
 cmuc-website/
-├── index.php              # Página principal
-├── requirements.txt       # Dependencias de PHP
-├── .gitignore            # Archivos ignorados por Git
-├── static/               # Archivos estáticos
-│   ├── css/             # Estilos CSS
-│   ├── js/              # JavaScript
-│   ├── img/             # Imágenes
-│   └── assets/          # Documentos y recursos
-│       └── mail/        # Backend de contacto (PHPMailer)
-└── templates/           # Plantillas HTML
-    └── index.html       # Página principal
+├── index.php                     # Punto de entrada (carga templates/home.php)
+├── composer.json / vendor/       # Dependencias de PHPMailer (no modificar)
+├── data/
+│   └── content.php               # ★ Textos, fotos, PDFs, links y redes del sitio
+├── templates/
+│   ├── home.php                  # Ensambla las secciones en orden
+│   ├── layout/                   # Estructura fija: head.php, navbar.php, footer.php
+│   └── sections/                 # Secciones: hero.php, galerias.php, colegio.php, contacto.php
+├── static/
+│   ├── fondo.webp                # Imagen de portada
+│   ├── css/                      # Hojas de estilo
+│   ├── js/                       # Scripts de interacción
+│   ├── img/                      # Fotos (.webp) y logos (.png)
+│   └── assets/                   # PDFs institucionales y backend de correo
+│       └── mail/
+│           ├── config.sample.php # Plantilla de credenciales SMTP
+│           ├── quick_contact.js  # Lógica frontend del modal de contacto
+│           └── send_message.php  # Envío de emails con PHPMailer
+└── docs/                         # Recursos de documentación (ej. banner del README)
 ```
 
-## 📧 Configuración del Formulario de Contacto
+## 🛠️ Instalación y Ejecución Local
 
-El formulario incluye validación para:
-- Nombre (requerido)
-- Email (requerido, formato válido)
-- Mensaje (requerido)
+### Prerrequisitos
+- PHP 8.x (compatible desde PHP 7.4+)
+- Composer (solo si necesitás reinstalar `vendor/`)
 
-Los mensajes se envían automáticamente al email configurado.
+### Levantar el sitio en tu computadora
 
-## 🎨 Personalización
+```bash
+git clone [https://github.com/tu-usuario/cmuc-website.git](https://github.com/tu-usuario/cmuc-website.git)
+cd cmuc-website
+php -S localhost:8000
+```
 
-### Colores y Estilos
-Edita `/static/css/styles.css` para modificar:
-- Colores del tema
-- Tipografías
-- Espaciados
-- Efectos visuales
+Abrí [http://localhost:8000](http://localhost:8000) en tu navegador.
 
-### Imágenes
-Reemplaza las imágenes en `/static/img/cmuc/` con:
-- Formato recomendado: JPG/PNG
-- Optimización para web
-- Resolución apropiada para responsive design
+### Configurar el envío de emails (opcional en local)
 
-### Contenido
-Modifica `/templates/home.php` para actualizar:
-- Textos institucionales
-- Enlaces a documentos
-- Información de contacto
+1. Habilitá la verificación en 2 pasos en la cuenta de Google y generá una **Contraseña de aplicación** (*App Password*).
+2. Copiá `static/assets/mail/config.sample.php` a `static/assets/mail/config.php` (este archivo está ignorado por Git).
+3. Completá `EMAIL_USER` y `EMAIL_PASSWORD` con tus credenciales.
+
+### Despliegue en Producción (Ferozo)
+Ver instrucciones detalladas en `README_FEROZO.md`.
+
+## 🎨 Guía Rápida de Mantenimiento
+
+### Cambiar textos, PDFs, redes o WhatsApp
+Editá directamente **`data/content.php`**. No hace falta tocar ningún archivo de `templates/`.
+
+### Agregar una foto nueva (ej. nueva camada)
+1. Convertí la imagen a **`.webp`** (ancho máximo `1600px`, calidad `80%`, peso ideal `< 250 KB`).
+2. Guardala en `static/img/cmuc/camadas/` (o `casa/` / `eventos/`).
+3. Agregá una línea en el array correspondiente dentro de `data/content.php`:
+   ```php
+   ['src' => '/static/img/cmuc/camadas/CAMADA2026.webp', 'alt' => 'Camada 2026'],
+   ```
+
+### Reordenar o editar secciones
+- **Orden de las secciones:** mové las líneas `require` en `templates/home.php`.
+- **Estructura HTML de una sección:** editá el archivo puntual en `templates/sections/` o `templates/layout/`.
+- **Estilos visuales:** editá `static/css/styles.css`.
 
 ## 🤝 Contribuir
 
-1. Fork el proyecto
-2. Crea una rama para tu feature (`git checkout -b feature/AmazingFeature`)
-3. Commit tus cambios (`git commit -m 'Add some AmazingFeature'`)
-4. Push a la rama (`git push origin feature/AmazingFeature`)
-5. Abre un Pull Request
+1. Creá una rama desde `redesign` o `main` (`git checkout -b tipo/descripcion`).
+2. Probá los cambios en `http://localhost:8000` verificando que no haya errores ni `404`.
+3. Hacé commit, push y abrí un Pull Request.
 
 ## 📄 Licencia
 
-Este proyecto está bajo la Licencia MIT - ver el archivo [LICENSE](LICENSE) para detalles.
+Este proyecto está bajo la Licencia MIT — ver el archivo [LICENSE](LICENSE) para más detalles.
 
 ## 👥 Contacto
 
 **Colegio Mayor Universitario de Córdoba**
-- Email: colegiomayorcba@gmail.com
-- Facebook: [@colegiomayorcba](https://www.facebook.com/colegiomayorcba/)
-- Instagram: [@cmuc.cordoba](https://www.instagram.com/cmuc.cordoba/)
-- Ubicación: Láprida 30/37, Nueva Córdoba, Córdoba
+- **Email:** colegiomayorcba@gmail.com
+- **Facebook:** [@colegiomayorcba](https://www.facebook.com/colegiomayorcba/)
+- **Instagram:** [@cmuc.cordoba](https://www.instagram.com/cmuc.cordoba/)
+- **Ubicación:** Laprida 30/37, Nueva Córdoba, Córdoba
 
 ## 🙏 Reconocimientos
 
-- Padre Eladio Bordagaray - Fundador del CMUC
-- Departamento de Cultura - Desarrollo y mantenimiento
-- Bootstrap Team - Framework CSS
-- Font Awesome - Iconografía
+- Padre Eladio Bordagaray — Fundador del CMUC
+- Departamento de Redes y Cultura — Desarrollo y mantenimiento
 
 ---
 
-*"No te conformes con ser bueno, ¡Sé santo!" - Padre Eladio Bordagaray*
-
-# CMUC Website
-
-Este sitio ahora funciona 100% con PHP y PHPMailer para el formulario de contacto. No requiere Python ni Flask.
-
-## Ventajas de la migración a PHP
-- **Compatibilidad total con hostings compartidos**: PHP es soportado por la mayoría de los proveedores (como Ferozo), sin configuraciones especiales.
-- **Despliegue sencillo**: Solo subís los archivos, sin necesidad de entornos virtuales, dependencias ni servidores adicionales.
-- **Menos mantenimiento**: No hay que preocuparse por versiones de Python, Flask o dependencias externas.
-- **Seguridad y robustez**: PHPMailer es el estándar para envío de mails en PHP y permite usar SMTP autenticado.
-- **Fácil de extender**: Si necesitás agregar lógica dinámica, PHP lo permite sin cambiar de stack.
-- **Frontend igual de moderno**: Todo el diseño, animaciones y JS siguen funcionando igual que antes.
-
-## Estructura principal
-- index.php (página principal)
-- static/ (CSS, JS, imágenes, PDFs)
-- static/assets/mail/send_message.php (backend de contacto, usa PHPMailer)
-
-## Migración
-- Se eliminaron todos los archivos de backend Python y plantillas Flask.
-- Para el formulario de contacto, configurar `static/assets/mail/config.php` según el ejemplo `config.sample.php`.
-
-## Despliegue en Ferozo
-Ver instrucciones detalladas en `README_FEROZO.md`.
+*"No te conformes con ser bueno, ¡Sé santo!" — Padre Eladio Bordagaray*
